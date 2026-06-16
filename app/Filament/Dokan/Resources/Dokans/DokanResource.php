@@ -9,11 +9,13 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -22,6 +24,11 @@ class DokanResource extends Resource
     protected static ?string $model = Dokan::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -33,20 +40,13 @@ class DokanResource extends Resource
                     ->label('Email address')
                     ->email()
                     ->required(),
-                TextInput::make('password')
-                    ->password()
-                    ->default(null),
                 TextInput::make('company_name')
                     ->required(),
                 TextInput::make('reg_no')
                     ->required(),
-                TextInput::make('logo')
-                    ->required(),
                 TextInput::make('contact_no')
                     ->required(),
-                Select::make('status')
-                    ->options(['pending' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected'])
-                    ->default('pending')
+                FileUpload::make('logo')
                     ->required(),
             ]);
     }
@@ -64,8 +64,7 @@ class DokanResource extends Resource
                     ->searchable(),
                 TextColumn::make('reg_no')
                     ->searchable(),
-                TextColumn::make('logo')
-                    ->searchable(),
+                ImageColumn::make('logo'),
                 TextColumn::make('contact_no')
                     ->searchable(),
                 TextColumn::make('status')
@@ -84,7 +83,6 @@ class DokanResource extends Resource
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

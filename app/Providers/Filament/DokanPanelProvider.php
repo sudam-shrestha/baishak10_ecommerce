@@ -27,6 +27,7 @@ class DokanPanelProvider extends PanelProvider
             ->id('dokan')
             ->path('dokan')
             ->login()
+            ->profile()
             ->authGuard("dokan")
             ->colors([
                 'primary' => Color::Amber,

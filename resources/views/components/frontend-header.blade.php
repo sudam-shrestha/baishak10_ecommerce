@@ -88,7 +88,7 @@
         <!-- Navigation Menu -->
         <nav class="mt-4 hidden md:block border-t pt-4">
             <ul class="flex gap-6 text-gray-600">
-                <li><a href="#" class="hover:text-primary-600 transition font-medium">All Products</a></li>
+                <li><a href="{{route('products')}}" class="hover:text-primary-600 transition font-medium">All Products</a></li>
                 <li><a href="#" class="hover:text-primary-600 transition font-medium">Top Dokans</a></li>
                 <li><a href="#" class="hover:text-primary-600 transition font-medium">Best Sellers</a></li>
                 <li><a href="#" class="hover:text-primary-600 transition font-medium">New Arrivals</a></li>

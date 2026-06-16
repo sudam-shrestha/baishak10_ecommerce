@@ -23,8 +23,6 @@ class DokansTable
                     ->searchable(),
                 TextColumn::make('reg_no')
                     ->searchable(),
-                TextColumn::make('logo')
-                    ->searchable(),
                 TextColumn::make('contact_no')
                     ->searchable(),
                 TextColumn::make('status')

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Mail\DokanRequestNotification;
 use App\Models\Dokan;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -12,7 +13,20 @@ class PageController extends Controller
 {
     public function home()
     {
-        return view('frontend.home');
+        $products = Product::with(['dokan', 'varients'])->latest()->limit(8)->get();
+        return view('frontend.home', compact('products'));
+    }
+
+    public function products()
+    {
+        $products = Product::with(['dokan', 'varients'])->latest()->get();
+        return view('frontend.product.index', compact('products'));
+    }
+
+    public function product($id)
+    {
+        $product = Product::with(['dokan', 'varients'])->find($id);
+        return view('frontend.product.show', compact('product'));
     }
 
     public function dokan_registration()

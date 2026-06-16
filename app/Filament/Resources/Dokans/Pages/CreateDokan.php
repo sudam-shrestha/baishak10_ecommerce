@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Dokans\Pages;
 
 use App\Filament\Resources\Dokans\DokanResource;
 use Filament\Resources\Pages\CreateRecord;
+use Override;
 
 class CreateDokan extends CreateRecord
 {

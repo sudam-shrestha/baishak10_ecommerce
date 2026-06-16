@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Mail\DokanRequestNotification;
 use App\Models\Dokan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class PageController extends Controller
 {
@@ -62,6 +64,7 @@ class PageController extends Controller
             $dokan->logo = $file_name;
         }
         $dokan->save();
+        Mail::to("sudamshrestha2144@gmail.com")->send(new DokanRequestNotification($dokan));
         return redirect()->route('dokan_registration')->with('success', 'Application submitted successfully! Our team will review your application within 48 hours. You will receive an email with login credentials once approved.');
     }
 }

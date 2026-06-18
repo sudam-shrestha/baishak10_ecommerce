@@ -45,41 +45,38 @@
 
             <!-- User Actions -->
             <div class="flex items-center gap-4">
-                <!-- Cart -->
-                <a href="#" class="relative text-gray-600 hover:text-primary-600 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6M17 13l1.5 6M9 21h6M12 18v3"></path>
-                    </svg>
-                    <span
-                        class="absolute -top-2 -right-2 bg-primary-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
-                </a>
-
-                <!-- User Menu -->
-                <div class="relative group">
-                    <button class="flex items-center gap-2 text-gray-600 hover:text-primary-600">
+                @if (Auth::user())
+                    <!-- User Menu -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 text-gray-600 hover:text-primary-600">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm font-semibold">{{Auth::user()->name[0]}}</span>
+                            </div>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7">
+                                </path>
+                            </svg>
+                        </button>
                         <div
-                            class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center">
-                            <span class="text-white text-sm font-semibold">GU</span>
+                            class="absolute right-0 top-4 w-48 bg-white rounded-lg shadow-xl py-2 mt-2 hidden group-hover:block transition z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Orders</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Carts</a>
+                            <a href="{{route('shipping-address.index')}}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Shipping
+                                Addresses</a>
+                            <hr class="my-1">
+                            <a href="{{route('logout')}}" class="block px-4 py-2 text-red-600 hover:bg-gray-100">Logout</a>
                         </div>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                            </path>
-                        </svg>
-                    </button>
-                    <div
-                        class="absolute right-0 w-48 bg-white rounded-lg shadow-xl py-2 mt-2 hidden group-hover:block transition z-50">
-                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Account</a>
-                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Orders</a>
-                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Carts</a>
-                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Shipping Addresses</a>
-                        <hr class="my-1">
-                        <a href="#" class="block px-4 py-2 text-red-600 hover:bg-gray-100">Logout</a>
                     </div>
-                </div>
+                @else
+                    <a href="{{ route('login') }}" class="hidden md:block btn-outline text-sm">
+                        Login
+                    </a>
+                @endif
 
                 <!-- Become a Dokan Button -->
-                <a href="{{route('dokan_registration')}}" class="hidden md:block btn-outline text-sm">
+                <a href="{{ route('dokan_registration') }}" class="hidden md:block btn-outline text-sm">
                     Become a Dokan
                 </a>
             </div>
@@ -88,7 +85,8 @@
         <!-- Navigation Menu -->
         <nav class="mt-4 hidden md:block border-t pt-4">
             <ul class="flex gap-6 text-gray-600">
-                <li><a href="{{route('products')}}" class="hover:text-primary-600 transition font-medium">All Products</a></li>
+                <li><a href="{{ route('products') }}" class="hover:text-primary-600 transition font-medium">All
+                        Products</a></li>
                 <li><a href="#" class="hover:text-primary-600 transition font-medium">Top Dokans</a></li>
                 <li><a href="#" class="hover:text-primary-600 transition font-medium">Best Sellers</a></li>
                 <li><a href="#" class="hover:text-primary-600 transition font-medium">New Arrivals</a></li>

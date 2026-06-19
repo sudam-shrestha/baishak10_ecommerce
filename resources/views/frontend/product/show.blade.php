@@ -54,10 +54,8 @@
                     <!-- Main Image -->
                     <div class="relative bg-gray-100 rounded-xl overflow-hidden aspect-square" id="mainImageContainer">
                         @if (count($images) > 0)
-                            <img src="{{ asset('storage/' . $images[0]) }}"
-                                 alt="{{ $product->title }}"
-                                 id="mainImage"
-                                 class="w-full h-full object-cover transition-opacity duration-300">
+                            <img src="{{ asset('storage/' . $images[0]) }}" alt="{{ $product->title }}" id="mainImage"
+                                class="w-full h-full object-cover transition-opacity duration-300">
                         @else
                             <div class="w-full h-full flex items-center justify-center" id="mainImagePlaceholder">
                                 <svg class="w-32 h-32 text-gray-400" fill="none" stroke="currentColor"
@@ -79,20 +77,24 @@
                         <!-- Image Navigation Arrows -->
                         @if (count($images) > 1)
                             <button id="prevImage"
-                                    class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition opacity-0 group-hover:opacity-100">
-                                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition opacity-0 group-hover:opacity-100">
+                                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 19l-7-7 7-7"></path>
                                 </svg>
                             </button>
                             <button id="nextImage"
-                                    class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition opacity-0 group-hover:opacity-100">
-                                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition opacity-0 group-hover:opacity-100">
+                                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7"></path>
                                 </svg>
                             </button>
                             <!-- Image Counter -->
                             <div id="imageCounter"
-                                 class="absolute bottom-4 right-4 bg-black/60 text-white text-xs px-3 py-1 rounded-full">
+                                class="absolute bottom-4 right-4 bg-black/60 text-white text-xs px-3 py-1 rounded-full">
                                 1 / {{ count($images) }}
                             </div>
                         @endif
@@ -104,8 +106,7 @@
                             @foreach ($images as $index => $image)
                                 <div class="bg-gray-100 rounded-lg overflow-hidden aspect-square cursor-pointer border-2 transition-all duration-200
                                     {{ $index == 0 ? 'border-primary-500 ring-2 ring-primary-200' : 'border-transparent hover:border-primary-300' }}"
-                                    data-index="{{ $index }}"
-                                    onclick="changeImage({{ $index }})">
+                                    data-index="{{ $index }}" onclick="changeImage({{ $index }})">
                                     <img src="{{ asset('storage/' . $image) }}"
                                         alt="{{ $product->title }} - Image {{ $index + 1 }}"
                                         class="w-full h-full object-cover hover:scale-105 transition duration-300">
@@ -172,12 +173,9 @@
                                     <button
                                         class="variant-btn border-2 rounded-lg px-4 py-2 text-sm transition-all duration-200
                                         {{ $variant->id == $firstVariant->id ? 'border-primary-500 bg-primary-50 ring-2 ring-primary-200' : 'border-gray-300 hover:border-primary-400' }}"
-                                        data-variant-id="{{ $variant->id }}"
-                                        data-price="{{ $variant->price }}"
-                                        data-discount="{{ $variant->discount }}"
-                                        data-qty="{{ $variant->qty }}"
-                                        data-images='@json($variant->images)'
-                                        onclick="selectVariant(this)">
+                                        data-variant-id="{{ $variant->id }}" data-price="{{ $variant->price }}"
+                                        data-discount="{{ $variant->discount }}" data-qty="{{ $variant->qty }}"
+                                        data-images='@json($variant->images)' onclick="selectVariant(this)">
                                         <span class="font-medium">{{ $variant->title }}</span>
                                         <span class="text-xs text-gray-500 block">Rs.
                                             {{ number_format($variant->price, 2) }}</span>
@@ -200,16 +198,24 @@
                         </div>
                         <div class="flex text-sm">
                             <span class="text-gray-500 w-32">Posted:</span>
-                            <span class="text-gray-800 font-medium">{{ $product->created_at->format('M d, Y') }}</span>
+                            <span
+                                class="text-gray-800 font-medium">{{ $product->created_at->format('M d, Y') }}</span>
                         </div>
                     </div>
 
                     <!-- Action Buttons -->
                     <div class="flex flex-col sm:flex-row gap-3 pt-4">
-                        <button
-                            class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition text-center">
-                            Add to Cart
-                        </button>
+                        <form action="{{ route('cart.store') }}" method="POST" id="addToCartForm">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}" id="product_id">
+                            <input type="hidden" name="varient_id"
+                                value="{{ $firstVariant ? $firstVariant->id : '' }}" id="varient_id">
+                            <input type="hidden" name="qty" value="1" id="qty">
+                            <button type="submit"
+                                class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition text-center w-full">
+                                Add to Cart
+                            </button>
+                        </form>
                         <button
                             class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-lg transition text-center">
                             Buy Now
@@ -497,7 +503,7 @@
 
         // Update main image
         if (mainImage) {
-            mainImage.src = '{{ asset("storage") }}/' + imagePath;
+            mainImage.src = '{{ asset('storage') }}/' + imagePath;
             mainImage.classList.remove('opacity-0');
             mainImage.classList.add('opacity-100');
         }
@@ -557,12 +563,16 @@
     if (mainImageContainer) {
         mainImageContainer.addEventListener('touchstart', function(e) {
             touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
+        }, {
+            passive: true
+        });
 
         mainImageContainer.addEventListener('touchend', function(e) {
             touchEndX = e.changedTouches[0].screenX;
             handleSwipe();
-        }, { passive: true });
+        }, {
+            passive: true
+        });
     }
 
     function handleSwipe() {
@@ -607,7 +617,8 @@
                 gallery.innerHTML = '';
                 variantImages.forEach((image, index) => {
                     const thumbDiv = document.createElement('div');
-                    thumbDiv.className = `bg-gray-100 rounded-lg overflow-hidden aspect-square cursor-pointer border-2 transition-all duration-200
+                    thumbDiv.className =
+                        `bg-gray-100 rounded-lg overflow-hidden aspect-square cursor-pointer border-2 transition-all duration-200
                         ${index === 0 ? 'border-primary-500 ring-2 ring-primary-200' : 'border-transparent hover:border-primary-300'}`;
                     thumbDiv.setAttribute('data-index', index);
                     thumbDiv.setAttribute('onclick', `changeImage(${index})`);
@@ -627,7 +638,7 @@
 
             // Update main image
             if (mainImage && variantImages.length > 0) {
-                mainImage.src = '{{ asset("storage") }}/' + variantImages[0];
+                mainImage.src = '{{ asset('storage') }}/' + variantImages[0];
                 mainImage.classList.remove('opacity-0');
                 mainImage.classList.add('opacity-100');
             }

@@ -61,8 +61,8 @@
                         </button>
                         <div
                             class="absolute right-0 top-4 w-48 bg-white rounded-lg shadow-xl py-2 mt-2 hidden group-hover:block transition z-50">
-                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Orders</a>
-                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Carts</a>
+                            <a href="{{route('orders.index')}}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Orders</a>
+                            <a href="{{route('cart.index')}}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Carts</a>
                             <a href="{{route('shipping-address.index')}}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Shipping
                                 Addresses</a>
                             <hr class="my-1">

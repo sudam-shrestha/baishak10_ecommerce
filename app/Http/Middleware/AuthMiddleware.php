@@ -18,7 +18,7 @@ class AuthMiddleware
     {
         $user = Auth::guard("web")->user();
         if (!$user) {
-            return redirect("/");
+            return redirect("/login");
         }
         return $next($request);
     }
